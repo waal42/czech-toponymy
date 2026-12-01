@@ -1,0 +1,71 @@
+regions:
+  - vusc_code: 19
+    code: PHA
+    cs_name: Hlavní město Praha
+    cs_short: Praha
+    en_name: Prague
+  - vusc_code: 27
+    code: STC
+    cs_name: Středočeský kraj
+    cs_short: Středočeský
+    en_name: Central Bohemia
+  - vusc_code: 35
+    code: JHC
+    cs_name: Jihočeský kraj
+    cs_short: Jihočeský
+    en_name: South Bohemia
+  - vusc_code: 43
+    code: PLK
+    cs_name: Plzeňský kraj
+    cs_short: Plzeňský
+    en_name: Plzeň
+  - vusc_code: 51
+    code: KVK
+    cs_name: Karlovarský kraj
+    cs_short: Karlovarský
+    en_name: Karlovy Vary
+  - vusc_code: 60
+    code: ULK
+    cs_name: Ústecký kraj
+    cs_short: Ústecký
+    en_name: Ústí nad Labem
+  - vusc_code: 78
+    code: LBK
+    cs_name: Liberecký kraj
+    cs_short: Liberecký
+    en_name: Liberec
+  - vusc_code: 86
+    code: HKK
+    cs_name: Královéhradecký kraj
+    cs_short: Královéhradecký
+    en_name: Hradec Králové
+  - vusc_code: 94
+    code: PAK
+    cs_name: Pardubický kraj
+    cs_short: Pardubický
+    en_name: Pardubice
+  - vusc_code: 108
+    code: VYS
+    cs_name: Kraj Vysočina
+    cs_short: Vysočina
+    en_name: Vysočina
+  - vusc_code: 116
+    code: JHM
+    cs_name: Jihomoravský kraj
+    cs_short: Jihomoravský
+    en_name: South Moravia
+  - vusc_code: 124
+    code: OLK
+    cs_name: Olomoucký kraj
+    cs_short: Olomoucký
+    en_name: Olomouc
+  - vusc_code: 132
+    code: MSK
+    cs_name: Moravskoslezský kraj
+    cs_short: Moravskoslezský
+    en_name: Moravian-Silesian
+  - vusc_code: 141
+    code: ZLK
+    cs_name: Zlínský kraj
+    cs_short: Zlínský
+    en_name: Zlín

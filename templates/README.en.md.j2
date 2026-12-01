@@ -1,0 +1,94 @@
+<div align="center">
+
+# Czech Toponymy for GeoGuessr
+
+**🇬🇧 English** &nbsp;|&nbsp; [🇨🇿 Čeština](README.cs.md)
+
+*Automated Czech placename analysis, Dark Slate regionguessing maps, and an interactive regex explorer — built strictly from official ČÚZK RÚIAN open data.*
+
+</div>
+
+---
+
+Inspired by [MX-Futhark/geoguessr-docs](https://github.com/MX-Futhark/geoguessr-docs/tree/master/general-french-toponymy), this repository maps **{{ pattern_count }} curated Czech toponymic patterns** across **{{ dataset.total_places | fmt_int_en }} official settlements** (**{{ dataset.municipalities_count | fmt_int_en }}** municipalities + **{{ dataset.parts_count | fmt_int_en }}** distinct parts of municipalities) using the official **ČÚZK RÚIAN** (`ST_UKSG`, snapshot `{{ dataset.dataset_month }}`, CC-BY 4.0) dataset.
+
+> **Why regional share (`%` in region)?**
+> Central Bohemia has far more villages than Karlovy Vary. Ranking regions by the **percentage of settlements in that region** matching a pattern eliminates population-density bias and gives a much sharper GeoGuessr regionguessing signal.
+>
+> **Why Czech labels inside the maps?**
+> On Czech road signs you always read Czech settlement and region names — keeping the in-map labels in Czech makes the visual reference directly match what you see in-game.
+
+### Interactive Explorer (GitHub Pages)
+The [`web/`](web/) folder contains a zero-backend interactive web app (Vite + TypeScript + D3-geo/Canvas) with:
+- Instant **EN / CZ** language toggle and **Dark / Light** theme
+- **Live Regex Sandbox** (with optional Czech diacritics-insensitive mode) over all {{ dataset.total_places | fmt_int_en }} settlements
+- Scope filter (**All settlements** / **Municipalities only** / **Parts only**) & shareable URLs
+
+---
+
+## Table of Contents
+{% for cat in categories %}
+- [{{ cat.en.title }}](#{{ cat.id | replace('_', '-') }}) ({{ cat.patterns | length }})
+{% endfor %}
+- [Reproducing Locally](#reproducing-locally)
+- [Data Source & License](#data-source--license)
+
+---
+{% for cat in categories %}
+
+<a id="{{ cat.id | replace('_', '-') }}"></a>
+## {{ cat.en.title }}
+
+{{ cat.en.description }}
+
+{% for pat in cat.patterns %}
+### {{ pat.en.title }}
+
+{{ pat.en.short_desc }}
+
+{% if pat.type == "comparative" %}
+| Series | Regex | Matches | Share | Top Region (% in region) | Sample Places |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+{% for ser in pat.stat.series %}
+| **{{ ser.label_en }}** | `{{ ser.regex }}` | {{ ser.total_matches | fmt_int_en }} | {{ "%.1f" | format(ser.share_pct) }}% | {% if ser.top_regions %}{{ ser.top_regions[0].en_name }} ({{ "%.1f" | format(ser.top_regions[0].share_pct) }}%){% else %}—{% endif %} | {{ ser.sample_places[:4] | join(", ") }} |
+{% endfor %}
+{% else %}
+- **Regex:** `{{ pat.regex }}`
+- **Matches:** **{{ pat.stat.total_matches | fmt_int_en }}** ({{ "%.1f" | format(pat.stat.share_pct) }}% of all settlements — {{ pat.stat.municipalities_count | fmt_int_en }} municipalities, {{ pat.stat.parts_count | fmt_int_en }} parts)
+- **Top regions (by regional share):** {% for reg in pat.stat.top_regions[:3] if reg.count > 0 %}{{ reg.en_name }} ({{ "%.1f" | format(reg.share_pct) }}%, {{ reg.count }}){% if not loop.last %} · {% endif %}{% endfor %}{{ "\n" }}
+- **Examples:** {{ pat.stat.sample_places[:6] | join(", ") }}
+{% endif %}
+
+> **GeoGuessr tip:** {{ pat.en.geoguessr_tip }}
+
+![{{ pat.en.title }}](assets/maps/{{ pat.id }}.png)
+
+{% endfor %}
+{% endfor %}
+
+---
+
+## Reproducing Locally
+
+All raw data is fetched automatically from official ČÚZK RÚIAN open-data endpoints — nothing needs to be downloaded manually.
+
+```bash
+# 1. Install Python dependencies (requires uv)
+uv sync
+
+# 2. Run the full pipeline (fetch -> parse -> match -> render -> docs -> export-web)
+uv run cz-toponymy all
+
+# 3. Run the interactive web app locally
+npm --prefix web install
+npm --prefix web run dev
+```
+
+On Windows PowerShell (if script execution policy blocks `npm.ps1`), use `npm.cmd --prefix web ...`.
+
+---
+
+## Data Source & License
+
+- **Code:** Licensed under the [MIT License](LICENSE).
+- **Geographic Data:** Derived from official open data of the **Czech Office for Surveying, Mapping and Cadastre (ČÚZK)** — **RÚIAN** (*Registr územní identifikace, adres a nemovitostí*, `ST_UKSG`, snapshot `{{ dataset.dataset_month }}`), transformed from S-JTSK (`EPSG:5514`) to WGS84 (`EPSG:4326`), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

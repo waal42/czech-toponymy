@@ -1,0 +1,600 @@
+categories:
+  - id: settlement_suffixes
+    en:
+      title: Settlement Suffixes
+      description: Classic Slavic patronymic, possessive, and collective endings that reveal early medieval settlement zones and historical Bohemia–Moravia–Silesia divides.
+    cs:
+      title: Přípony osídlení
+      description: Klasické slovanské patronymické, přivlastňovací a obyvatelské přípony, které odhalují starosídelní oblasti i rozdíly mezi Čechami, Moravou a Slezskem.
+
+  - id: medieval_colonization
+    en:
+      title: Medieval Colonization & Historical Names
+      description: High-medieval settlement waves (12th–14th century) such as tax-exempt Lhoty, demarcated Újezdy, and slash-and-burn Žďáry.
+    cs:
+      title: Kolonizační a historické názvy
+      description: Vrcholně středověká kolonizace (12.–14. století) — Lhoty s dočasným osvobozením od dávek, vymezené Újezdy či žďářené osady.
+
+  - id: germanic_borderland
+    en:
+      title: Germanic Roots & Borderland (Sudetenland)
+      description: Adapted German castle/mountain/forest suffixes and characteristic mountain-valley naming patterns concentrated along Czechia's historic borderlands.
+    cs:
+      title: Německé kořeny a pohraničí
+      description: Počeštěné německé hradní, horské a lesní přípony i typické lánové názvy soustředěné v historickém pohraničí (Sudety).
+
+  - id: prepositional_clauses
+    en:
+      title: Prepositional, River & Land Clauses
+      description: Explicit geographic qualifiers naming rivers (nad Labem, nad Vltavou), mountain ranges (pod ...), or historic lands (v Čechách, na Moravě, ve Slezsku).
+    cs:
+      title: Předložkové, říční a zemské vazby
+      description: Přímé geografické přívlastky určující řeku (nad Labem, nad Vltavou), pohoří (pod ...) nebo historickou zemi (v Čechách, na Moravě, ve Slezsku).
+
+  - id: nature_landscape
+    en:
+      title: Nature, Terrain & Vegetation
+      description: Toponyms derived from native tree species, soil, marshes, and river fords that correlate with elevation and climate.
+    cs:
+      title: Příroda, terén a vegetace
+      description: Místní jména odvozená od dřevin, půdy, mokřadů a brodů, která odrážejí nadmořskou výšku a ráz krajiny.
+
+patterns:
+  # ── 1. SETTLEMENT SUFFIXES ──────────────────────────────────────────────────
+  - id: compare-ice-ov-any
+    category: settlement_suffixes
+    type: comparative
+    scope: all
+    series:
+      - id: ice
+        label_cs: "-ice"
+        label_en: "-ice"
+        regex: "ice(?:$|[\\s-])"
+        color: "#38BDF8"
+      - id: ov
+        label_cs: "-ov"
+        label_en: "-ov"
+        regex: "ov(?:$|[\\s-])"
+        color: "#F97316"
+      - id: any
+        label_cs: "-any"
+        label_en: "-any"
+        regex: "any(?:$|[\\s-])"
+        color: "#A78BFA"
+    en:
+      title: "Comparison: -ice vs. -ov vs. -any"
+      short_desc: "Side-by-side distribution of Czechia's three flagship Slavic settlement suffixes."
+      geoguessr_tip: "All three thin out sharply in former German-speaking borderlands. -any hugs the fertile Elbe/Ohře/Vltava lowlands and Central Moravia, while -ice and -ov dominate the interior."
+    cs:
+      title: "Srovnání: -ice vs. -ov vs. -any"
+      short_desc: "Společné porovnání tří nejvýraznějších slovanských přípon osídlení v ČR."
+      geoguessr_tip: "Všechny tři výrazně řídnou v horském pohraničí (bývalé Sudety). -any sledují úrodné nížiny Polabí, Poohří a Hané, zatímco -ice a -ov pokrývají celé vnitrozemí."
+
+  - id: suffix-ice
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "ice(?:$|[\\s-])"
+    color: "#38BDF8"
+    en:
+      title: "Suffix -ice"
+      short_desc: "Patronymic Slavic suffix ('people of [founder]') — one of the most frequent Czech endings."
+      geoguessr_tip: "Very dense in South/Central Bohemia, Vysočina, and Moravia; noticeably sparse in Karlovy Vary, northern Liberec, and high border mountains."
+    cs:
+      title: "Přípona -ice"
+      short_desc: "Patronymická slovanská přípona (původně 'lidé náležející zakladateli')."
+      geoguessr_tip: "Velmi husté v jižních a středních Čechách, na Vysočině a Moravě; výrazně řídne na Karlovarsku, Frýdlantsku a v horském pohraničí."
+    examples_expected: ["Pardubice", "Teplice", "Budějovice"]
+
+  - id: suffix-ovice
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "ovice(?:$|[\\s-])"
+    color: "#0EA5E9"
+    en:
+      title: "Suffix -ovice"
+      short_desc: "Extended patronymic suffix with a strong Moravian and Silesian cluster."
+      geoguessr_tip: "Higher concentration in Moravia (Zlín, South Moravia, Olomouc) and Moravian-Silesian than plain -ice, plus a secondary belt in Central/South Bohemia."
+    cs:
+      title: "Přípona -ovice"
+      short_desc: "Rozšířená patronymická přípona s výrazným zastoupením na Moravě a ve Slezsku."
+      geoguessr_tip: "Silná koncentrace ve Zlínském, Jihomoravském, Olomouckém a Moravskoslezském kraji; vedlejší pás vede středními a jižními Čechami."
+    examples_expected: ["Otrokovice", "Kralovice", "Benešovice"]
+
+  - id: suffix-ov
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "ov(?:$|[\\s-])"
+    color: "#F97316"
+    en:
+      title: "Suffix -ov"
+      short_desc: "Possessive masculine suffix ('estate/court of [founder]')."
+      geoguessr_tip: "Strongest in Vysočina, Pardubice, East/South Bohemia, and South Moravia; relatively weaker in Karlovy Vary and north-west Sudetenland."
+    cs:
+      title: "Přípona -ov"
+      short_desc: "Přivlastňovací přípona mužského rodu ('dvůr/majetek zakladatele')."
+      geoguessr_tip: "Nejsilnější zastoupení na Vysočině, Pardubicku, ve východních/jižních Čechách a na jižní Moravě; slabší na Karlovarsku a v SZ pohraničí."
+    examples_expected: ["Havířov", "Prostějov", "Pelhřimov"]
+
+  - id: suffix-any
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "any(?:$|[\\s-])"
+    color: "#A78BFA"
+    en:
+      title: "Suffix -any"
+      short_desc: "Inhabitant-group suffix ('people living by [feature]'), tied to the oldest fertile lowlands."
+      geoguessr_tip: "Classic GeoGuessr lowland clue! Heavily concentrated in Ústí/Central Bohemia (Ohře & Elbe basins), Plzeň basin, and fertile South/Central Moravia — almost absent in Vysočina and mountains."
+    cs:
+      title: "Přípona -any"
+      short_desc: "Obyvatelská přípona ('lidé sídlící u/na ...') vázaná na nejstarší úrodné nížiny."
+      geoguessr_tip: "Skvělý indikátor starosídelních nížin! Silné v Ústeckém a Středočeském kraji (Poohří, Polabí), na Plzeňsku a jižní/střední Moravě; na Vysočině a v horách téměř chybí."
+    examples_expected: ["Rokycany", "Říčany", "Klecany"]
+
+  - id: suffix-in
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "ín(?:$|[\\s-])"
+    color: "#34D399"
+    en:
+      title: "Suffix -ín"
+      short_desc: "Possessive suffix ('belonging to [founder]'), dense across Bohemia and Moravia."
+      geoguessr_tip: "Strong presence in Central/South Bohemia, Vysočina, and Moravia (Zlín, South Moravia); much rarer in the north-west borderlands."
+    cs:
+      title: "Přípona -ín"
+      short_desc: "Přivlastňovací přípona s hustým výskytem ve vnitrozemí Čech i Moravy."
+      geoguessr_tip: "Časté ve středních a jižních Čechách, na Vysočině i na Moravě (Zlín, Jihomoravský kraj); mnohem vzácnější v severozápadním pohraničí."
+    examples_expected: ["Zlín", "Kolín", "Hodonín"]
+
+  - id: suffix-ky
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "ky(?:$|[\\s-])"
+    color: "#F472B6"
+    en:
+      title: "Suffix -ky"
+      short_desc: "Plural diminutive or collective feminine ending (e.g., Benátky, Roztoky, Paseky)."
+      geoguessr_tip: "Broadly distributed with notable peaks in Central/East Bohemia and Moravia; useful when paired with root words like Paseky (east) or Horky."
+    cs:
+      title: "Přípona -ky"
+      short_desc: "Množné číslo zdrobnělin a hromadných jmen (např. Benátky, Roztoky, Paseky)."
+      geoguessr_tip: "Široké rozšíření s vrcholy ve středních a východních Čechách a na Moravě; užitečné v kombinaci s kořenem (např. Paseky na východě)."
+    examples_expected: ["Roztoky", "Benátky nad Jizerou", "Horky"]
+
+  - id: suffix-sko
+    category: settlement_suffixes
+    type: single
+    scope: all
+    regex: "sko(?:$|[\\s-])"
+    color: "#FBBF24"
+    en:
+      title: "Suffix -sko"
+      short_desc: "Neuter adjectival suffix (e.g., Blansko, Lipsko, Daňkovsko)."
+      geoguessr_tip: "Rare enough to stand out — clusters notably in East Bohemia (Pardubice, Hradec Králové), Central Bohemia, and Moravia."
+    cs:
+      title: "Přípona -sko"
+      short_desc: "Přípona středního rodu (např. Blansko, Holicko, Lipsko)."
+      geoguessr_tip: "Poměrně vzácný vzor — tvoří menší shluky ve východních a středních Čechách a na Moravě."
+    examples_expected: ["Blansko", "Lipsko"]
+
+  # ── 2. MEDIEVAL COLONIZATION & HISTORICAL ───────────────────────────────────
+  - id: col-lhota
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])lh[oů]t"
+    color: "#F97316"
+    en:
+      title: "Lhota / Lhotka / Lhoty"
+      short_desc: "Villages founded with a temporary medieval tax grace period ('lhůta'), over 300 across Czechia."
+      geoguessr_tip: "Iconic Czech colonization map! Forms a massive arc across Central/South/East Bohemia, Vysočina, and Central/East Moravia, while completely avoiding the old Sudetenland border ring."
+    cs:
+      title: "Lhota / Lhotka / Lhoty"
+      short_desc: "Středověké kolonizační vsi s dočasným osvobozením od dávek (lhůtou) — přes 300 sídel v ČR."
+      geoguessr_tip: "Ikonický vzor české kolonizace! Tvoří hustý oblouk přes střední, jižní a východní Čechy, Vysočinu a střední/východní Moravu, ale téměř zcela se vyhýbá pohraničí."
+    examples_expected: ["Lhota", "Lhotka", "Červená Lhota"]
+
+  - id: col-ujezd
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])újezd"
+    color: "#38BDF8"
+    en:
+      title: "Újezd / Újezdec"
+      short_desc: "Early medieval land grants whose borders were marked by riding around them on horseback."
+      geoguessr_tip: "Strongly tied to older interior settlement corridors: Central/West/South Bohemia, Pardubice, and South/Central Moravia — almost absent in northern mountains."
+    cs:
+      title: "Újezd / Újezdec"
+      short_desc: "Raně středověká darovaná území vymezená 'objetím' na koni."
+      geoguessr_tip: "Vázáno na starší vnitrozemské oblasti: střední, západní a jižní Čechy, Pardubicko a jižní/střední Moravu — v severních horách téměř chybí."
+    examples_expected: ["Újezd", "Újezdec", "Dlouhý Újezd"]
+
+  - id: col-zdar
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])žďár"
+    color: "#FB7185"
+    en:
+      title: "Žďár / Žďárek"
+      short_desc: "Settlements created by slash-and-burn forest clearing ('žďáření')."
+      geoguessr_tip: "Heavily favors Bohemia and the Bohemian-Moravian Highlands (Vysočina, Plzeň, South/Central/East Bohemia) — very rare in southern and eastern Moravia."
+    cs:
+      title: "Žďár / Žďárek"
+      short_desc: "Osady vzniklé žďářením (vypalováním) lesa při kolonizaci vyšších poloh."
+      geoguessr_tip: "Výrazně převládá v Čechách a na Vysočině (Plzeňský, Jihočeský, Středočeský kraj); na jižní a východní Moravě je velmi vzácný."
+    examples_expected: ["Žďár nad Sázavou", "Žďár", "Žďárek"]
+
+  - id: col-paseka
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])pasek"
+    color: "#34D399"
+    en:
+      title: "Paseka / Paseky"
+      short_desc: "Forest clearing settlements ('paseka'), especially linked to later Wallachian and mountain colonization."
+      geoguessr_tip: "Strong eastern & upland bias: look first in Zlín (Wallachia), Olomouc, Vysočina, and mountain foothills (Krkonoše/Šumava)."
+    cs:
+      title: "Paseka / Paseky"
+      short_desc: "Osady založené na lesních mýtinách a pasekách (často při pasekářské/valašské kolonizaci)."
+      geoguessr_tip: "Výrazná převaha na východě a v podhůří: Zlínský a Olomoucký kraj (Valašsko, Nízký Jeseník), Vysočina a okraje Krkonoš či Šumavy."
+    examples_expected: ["Paseka", "Paseky nad Jizerou", "Horní Paseka"]
+
+  - id: col-nova-ves
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])nov(?:á|é|ou)\\s+v(?:es|si)"
+    color: "#A78BFA"
+    en:
+      title: "Nová Ves"
+      short_desc: "Literally 'New Village' — one of the most repeated settlement names in Czechia."
+      geoguessr_tip: "Spread nationwide, including borderlands (often translating German Neudorf), so Nová Ves alone is not region-specific — always look for its qualifier (e.g., pod Pleší, v Horách)."
+    cs:
+      title: "Nová Ves"
+      short_desc: "Jeden z nejčastějších názvů sídel v ČR (včetně počeštěných pohraničních Neudorf)."
+      geoguessr_tip: "Rozprostřeno po celé republice včetně pohraničí — samotná Nová Ves region neurčí, klíčový je vždy přívlastek (např. pod Pleší, v Horách)."
+    examples_expected: ["Nová Ves", "Nová Ves pod Pleší", "Nová Ves u Světlé"]
+
+  - id: col-tyn
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])týn"
+    color: "#FBBF24"
+    en:
+      title: "Týn / Týnec / Týniště"
+      short_desc: "Old Slavic term for a fenced or fortified enclosure/trading post."
+      geoguessr_tip: "Strongly Bohemian! Concentrated in Central, West (Plzeň), South, and East Bohemia; almost absent in Moravia except a handful along the southern edge."
+    cs:
+      title: "Týn / Týnec / Týniště"
+      short_desc: "Staroslovanský výraz pro ohrazené, opevněné místo či dvorec."
+      geoguessr_tip: "Výrazně český vzor! Soustředěný ve středních, západních (Plzeňsko), jižních a východních Čechách; na Moravě se vyskytuje jen ojediněle."
+    examples_expected: ["Týn nad Vltavou", "Týnec nad Sázavou", "Týniště nad Orlicí"]
+
+  - id: col-hradiste
+    category: medieval_colonization
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])hrad(?:išt|ec)"
+    color: "#38BDF8"
+    en:
+      title: "Hradiště / Hradec"
+      short_desc: "Sites of early Slavic hillforts ('hradiště') or small castles ('hradec')."
+      geoguessr_tip: "Found across both Bohemia and Moravia with notable density in Plzeň, South/Central Bohemia, and East Bohemia."
+    cs:
+      title: "Hradiště / Hradec"
+      short_desc: "Místa raně středověkých hradišť a menších hradů."
+      geoguessr_tip: "Vyskytuje se v Čechách i na Moravě s vyšší hustotou na Plzeňsku, v jižních/středních a východních Čechách."
+    examples_expected: ["Uherské Hradiště", "Hradec Králové", "Jindřichův Hradec"]
+
+  # ── 3. GERMANIC ROOTS & BORDERLAND ──────────────────────────────────────────
+  - id: ger-sperk-berk
+    category: germanic_borderland
+    type: single
+    scope: all
+    regex: "(?:šperk|berk|perk)(?:$|[\\s-])"
+    color: "#F97316"
+    en:
+      title: "Suffix -šperk / -berk / -perk"
+      short_desc: "Czechized forms of German '-berg' (mountain/hill/castle), e.g., Šumperk, Kašperk, Vimperk."
+      geoguessr_tip: "Strong borderland & upland signal — especially Šumava (South Bohemia/Plzeň), North Bohemia (Ústí/Liberec), and Jeseníky/Šumperk (Olomouc)."
+    cs:
+      title: "Přípona -šperk / -berk / -perk"
+      short_desc: "Počeštěné podoby německého '-berg' (hora/hrad), např. Šumperk, Vimperk, Rýžoviště/Rožmberk."
+      geoguessr_tip: "Výrazný pohraniční a podhorský signál — Šumava (Jihočeský/Plzeňský kraj), severní Čechy (Ústecký/Liberecký) a Šumpersko (Olomoucký)."
+    examples_expected: ["Šumperk", "Vimperk", "Rožmberk nad Vltavou"]
+
+  - id: ger-stejn
+    category: germanic_borderland
+    type: single
+    scope: all
+    regex: "(?:štejn|stein)(?:$|[\\s-])"
+    color: "#A78BFA"
+    en:
+      title: "Suffix -štejn / -stein"
+      short_desc: "Czechized form of German '-stein' (stone/rock castle), e.g., Karlštejn, Pernštejn, Valdštejn."
+      geoguessr_tip: "Clusters in rocky castle regions: North Bohemia (Ústí, Liberec), Central Bohemia, and the Moravian-Bohemian uplands."
+    cs:
+      title: "Přípona -štejn / -stein"
+      short_desc: "Počeštěná podoba německého '-stein' (skalní hrad), např. Karlštejn, Pernštejn, Rabštejn."
+      geoguessr_tip: "Tvoří shluky ve skalnatých a hradních oblastech: severní Čechy (Ústecký, Liberecký kraj), střední Čechy a okolí Vysočiny/Jeseníků."
+    examples_expected: ["Karlštejn", "Pernštejn", "Rabštejn nad Střelou"]
+
+  - id: ger-vald
+    category: germanic_borderland
+    type: single
+    scope: all
+    regex: "(?:vald|wald)(?:$|[\\s-])"
+    color: "#34D399"
+    en:
+      title: "Suffix -vald / -wald"
+      short_desc: "Czechized form of German '-wald' (forest), e.g., Harrachov/Šenvald/Grunwald/Petřvald."
+      geoguessr_tip: "Almost exclusively northern and eastern borderlands: Liberec, Ústí, Královéhradecký, Olomouc, and Moravian-Silesian."
+    cs:
+      title: "Přípona -vald / -wald"
+      short_desc: "Počeštěná podoba německého '-wald' (les), např. Petřvald, Šenvald, Mírová/Zelený."
+      geoguessr_tip: "Téměř výhradně severní a severovýchodní pohraničí: Liberecký, Ústecký, Královéhradecký, Olomoucký a Moravskoslezský kraj."
+    examples_expected: ["Petřvald"]
+
+  - id: ger-dorf-tal
+    category: germanic_borderland
+    type: single
+    scope: all
+    regex: "(?:dorf|torf|tál|thal)(?:$|[\\s-])"
+    color: "#FB7185"
+    en:
+      title: "Suffix -dorf / -torf / -tál / -thal"
+      short_desc: "Direct survivors of German '-dorf' (village) and '-tal/-thal' (valley), e.g., Varnsdorf, Bruntál."
+      geoguessr_tip: "Textbook Sudetenland marker! Almost 100% restricted to the northern, western, and Silesian border belt (Ústí, Liberec, Karlovy Vary, Moravian-Silesian)."
+    cs:
+      title: "Přípona -dorf / -torf / -tál / -thal"
+      short_desc: "Dochované německé přípony '-dorf' (ves) a '-tal/-thal' (údolí), např. Varnsdorf, Bruntál."
+      geoguessr_tip: "Učebnicový znak pohraničí (Sudet)! Téměř 100% výskyt v severním, západním a slezském pohraničí (Ústecký, Liberecký, Karlovarský, Moravskoslezský kraj)."
+    examples_expected: ["Varnsdorf", "Bruntál", "Rožmitál pod Třemšínem"]
+
+  - id: ger-horni-dolni
+    category: germanic_borderland
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])(?:horní|dolní)\\s+"
+    color: "#38BDF8"
+    en:
+      title: "Prefix Horní / Dolní (Upper / Lower)"
+      short_desc: "Paired valley villages (Upper/Lower), extremely common in linear mountain valleys."
+      geoguessr_tip: "Noticeably denser along mountain rims (Liberec, Královéhradecký, Olomouc, Moravian-Silesian, Karlovy Vary, Šumava) than in flat central lowlands."
+    cs:
+      title: "Předpona Horní / Dolní"
+      short_desc: "Dvojice údolních vsí podél potoků, mimořádně časté v horských lánových oblastech."
+      geoguessr_tip: "Výrazně hustší podél pohraničních pohoří (Liberecký, Královéhradecký, Olomoucký, Moravskoslezský, Karlovarský kraj, Šumava) než v plochých nížinách."
+    examples_expected: ["Horní Planá", "Dolní Bousov", "Horní Benešov"]
+
+  # ── 4. PREPOSITIONAL, RIVER & LAND CLAUSES ──────────────────────────────────
+  - id: prep-historical-lands
+    category: prepositional_clauses
+    type: comparative
+    scope: all
+    series:
+      - id: cechy
+        label_cs: "v Čechách"
+        label_en: "v Čechách (Bohemia)"
+        regex: "(?:^|\\s)v\\s+čechách(?:$|[\\s-])"
+        color: "#38BDF8"
+      - id: morava
+        label_cs: "na Moravě"
+        label_en: "na Moravě (Moravia)"
+        regex: "(?:^|\\s)na\\s+moravě(?:$|[\\s-])"
+        color: "#F97316"
+      - id: slezsko
+        label_cs: "ve Slezsku"
+        label_en: "ve Slezsku (Silesia)"
+        regex: "(?:^|\\s)ve\\s+slezsku(?:$|[\\s-])"
+        color: "#34D399"
+    en:
+      title: "Historical Lands: v Čechách vs. na Moravě vs. ve Slezsku"
+      short_desc: "Explicit land qualifiers added to disambiguate identical town names across historic lands."
+      geoguessr_tip: "Instant free regionguess! 've Slezsku' pins you tightly to Moravian-Silesian/Jeseníky, 'na Moravě' to Moravia (especially Vysočina/South Moravia), and 'v Čechách' to Bohemia."
+    cs:
+      title: "Historické země: v Čechách vs. na Moravě vs. ve Slezsku"
+      short_desc: "Zemské přívlastky rozlišující stejnojmenné obce napříč historickými zeměmi."
+      geoguessr_tip: "Okamžité určení části republiky! 've Slezsku' míří přesně na Moravskoslezský kraj/Jesenicko, 'na Moravě' na Moravu a 'v Čechách' do Čech."
+
+  - id: prep-nad-general
+    category: prepositional_clauses
+    type: single
+    scope: all
+    regex: "(?:^|\\s)nad\\s+"
+    color: "#38BDF8"
+    en:
+      title: "Preposition 'nad ...' (on/above a river)"
+      short_desc: "Settlements explicitly naming the river they sit on (e.g., nad Labem, nad Vltavou, nad Nisou)."
+      geoguessr_tip: "Whenever you see 'nad [River]' on a Czech sign, knowing the top 10 Czech rivers gives an instant pinpoint corridor across the map!"
+    cs:
+      title: "Předložka 'nad ...' (říční vazby)"
+      short_desc: "Sídla nesoucí v názvu řeku, na které leží (např. nad Labem, nad Vltavou, nad Nisou)."
+      geoguessr_tip: "Jakmile na ceduli vidíte 'nad [řekou]', znalost hlavních českých řek okamžitě zúží oblast na jediný koridor."
+    examples_expected: ["Ústí nad Labem", "Týn nad Vltavou", "Jablonec nad Nisou"]
+
+  - id: prep-nad-labem
+    category: prepositional_clauses
+    type: single
+    scope: all
+    regex: "(?:^|\\s)nad\\s+labem(?:$|[\\s-])"
+    color: "#0EA5E9"
+    en:
+      title: "nad Labem (on the Elbe)"
+      short_desc: "Towns along the Elbe river from Krkonoše through Hradec Králové and Central Bohemia to Ústí."
+      geoguessr_tip: "Traces a crisp northern Bohemian arc: Královéhradecký → Pardubický → Středočeský → Ústecký kraj."
+    cs:
+      title: "nad Labem"
+      short_desc: "Obce ležící podél řeky Labe od Krkonoš přes Polabí až po Ústí nad Labem."
+      geoguessr_tip: "Vykresluje přesný oblouk severní polovinou Čech: Královéhradecký → Pardubický → Středočeský → Ústecký kraj."
+    examples_expected: ["Ústí nad Labem", "Dvůr Králové nad Labem", "Brandýs nad Labem-Stará Boleslav"]
+
+  - id: prep-nad-vltavou
+    category: prepositional_clauses
+    type: single
+    scope: all
+    regex: "(?:^|\\s)nad\\s+vltavou(?:$|[\\s-])"
+    color: "#34D399"
+    en:
+      title: "nad Vltavou (on the Vltava)"
+      short_desc: "Towns along the Vltava river running south-to-north from Šumava through Prague to Mělník."
+      geoguessr_tip: "Strict north-south corridor through South Bohemia (Jihočeský) and Central Bohemia (Středočeský)."
+    cs:
+      title: "nad Vltavou"
+      short_desc: "Sídla podél Vltavy od Šumavy přes jižní Čechy a Prahu až po soutok u Mělníka."
+      geoguessr_tip: "Úzký severojižní koridor výhradně v Jihočeském a Středočeském kraji."
+    examples_expected: ["Týn nad Vltavou", "Kralupy nad Vltavou", "Rožmberk nad Vltavou"]
+
+  - id: prep-nad-ohri
+    category: prepositional_clauses
+    type: single
+    scope: all
+    regex: "(?:^|\\s)nad\\s+ohří(?:$|[\\s-])"
+    color: "#F97316"
+    en:
+      title: "nad Ohří (on the Ohře)"
+      short_desc: "Towns along the Ohře river in northwestern Bohemia."
+      geoguessr_tip: "Laser-focused northwestern Bohemia line running strictly through Karlovy Vary and Ústí nad Labem regions."
+    cs:
+      title: "nad Ohří"
+      short_desc: "Obce podél řeky Ohře v severozápadních Čechách."
+      geoguessr_tip: "Přesná linie v severozápadních Čechách — výhradně Karlovarský a Ústecký kraj."
+    examples_expected: ["Klášterec nad Ohří", "Budyně nad Ohří"]
+
+  - id: prep-nad-sazavou
+    category: prepositional_clauses
+    type: single
+    scope: all
+    regex: "(?:^|\\s)nad\\s+sázavou(?:$|[\\s-])"
+    color: "#A78BFA"
+    en:
+      title: "nad Sázavou (on the Sázava)"
+      short_desc: "Towns along the Sázava river between Vysočina and southern Central Bohemia."
+      geoguessr_tip: "Tight east-west corridor linking Vysočina (Žďár, Světlá) with Středočeský kraj (Týnec, Kamenný Přívoz)."
+    cs:
+      title: "nad Sázavou"
+      short_desc: "Obce podél řeky Sázavy spojující Vysočinu a jižní část Středočeského kraje."
+      geoguessr_tip: "Úzký pás mezi Vysočinou (Žďár, Světlá) a Středočeským krajem (Týnec, Zruč)."
+    examples_expected: ["Žďár nad Sázavou", "Světlá nad Sázavou", "Týnec nad Sázavou"]
+
+  - id: prep-pod-general
+    category: prepositional_clauses
+    type: single
+    scope: all
+    regex: "(?:^|\\s)pod\\s+"
+    color: "#FBBF24"
+    en:
+      title: "Preposition 'pod ...' (below a hill/mountain)"
+      short_desc: "Settlements referencing a nearby mountain, peak, castle, or ridge (e.g., pod Radhoštěm, pod Sněžkou)."
+      geoguessr_tip: "Naturally hugs uplands and iconic peaks: Beskydy (MSK/ZLK), Krkonoše & Ještěd (LBK/HKK), Šumava, Brdy, and Bohemian Central Highlands."
+    cs:
+      title: "Předložka 'pod ...' (podhůří a vrcholy)"
+      short_desc: "Sídla odkazující na blízký vrchol, pohoří nebo hrad (např. pod Radhoštěm, pod Sněžkou, pod Řípem)."
+      geoguessr_tip: "Kopíruje pohoří a výrazné vrcholy: Beskydy, Krkonoše, Ještěd, Šumavu, Brdy i České středohoří."
+    examples_expected: ["Rožnov pod Radhoštěm", "Pec pod Sněžkou"]
+
+  # ── 5. NATURE, TERRAIN & VEGETATION ─────────────────────────────────────────
+  - id: nat-brezi
+    category: nature_landscape
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])břez"
+    color: "#34D399"
+    en:
+      title: "Březí / Březová / Březina (Birch)"
+      short_desc: "Names derived from birch trees ('bříza')."
+      geoguessr_tip: "Widespread in hilly/upland zones (Vysočina, Central/South Bohemia, Moravia, Karlovy Vary); useful secondary clue for wooded countryside."
+    cs:
+      title: "Březí / Březová / Březina"
+      short_desc: "Místní jména odvozená od bříz a březových porostů."
+      geoguessr_tip: "Časté v pahorkatinách a vrchovinách (Vysočina, střední/jižní Čechy, Morava, Karlovarsko)."
+    examples_expected: ["Březí", "Březová", "Březina"]
+
+  - id: nat-doubrava
+    category: nature_landscape
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])(?:doubrav|dub(?:$|[\\s-]|í|ec|ň|n|ov|y|á|sk))"
+    color: "#FBBF24"
+    en:
+      title: "Doubrava / Dubí / Dub (Oak)"
+      short_desc: "Names derived from oak trees ('dub') and oak groves ('doubrava')."
+      geoguessr_tip: "Oaks thrive in warmer lowlands and foothills: strong presence in Central/East/South Bohemia, Ústí, and Moravia, scarcer in cold border peaks."
+    cs:
+      title: "Doubrava / Dubí / Dub"
+      short_desc: "Místní jména odvozená od dubů a dubových hájů (doubrav)."
+      geoguessr_tip: "Duby vyhledávají teplejší nížiny a pahorkatiny: časté ve středních, východních a jižních Čechách, na Ústecku a Moravě."
+    examples_expected: ["Doubrava", "Dubí", "Dubňany"]
+
+  - id: nat-lipa
+    category: nature_landscape
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])(?:líp|lipov|lipnic|lipn)"
+    color: "#38BDF8"
+    en:
+      title: "Lípa / Lipová / Lipnice (Linden)"
+      short_desc: "Names derived from the Czech national tree, the linden ('lípa')."
+      geoguessr_tip: "Found across all regions with notable clusters in Vysočina, East Bohemia, South Bohemia, and northern Moravia/Silesia."
+    cs:
+      title: "Lípa / Lipová / Lipnice"
+      short_desc: "Místní jména odvozená od českého národního stromu — lípy."
+      geoguessr_tip: "Rozšířené po celé ČR s výraznějšími shluky na Vysočině, ve východních/jižních Čechách a na severní Moravě."
+    examples_expected: ["Česká Lípa", "Lipová", "Lipnice nad Sázavou"]
+
+  - id: nat-bukova
+    category: nature_landscape
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])buk(?:ov|y|á|e)?(?:$|[\\s-])|(?:^|[\\s-])bukov"
+    color: "#F97316"
+    en:
+      title: "Buk / Buková / Bukovina (Beech)"
+      short_desc: "Names derived from beech forests ('buk'), typical of mid-elevation hills."
+      geoguessr_tip: "Favors uplands and foothills (South Bohemia, Plzeň, Vysočina, East Bohemia, Olomouc) rather than the driest central lowlands."
+    cs:
+      title: "Buk / Buková / Bukovina"
+      short_desc: "Místní jména odvozená od bukových lesů (typických pro střední polohy)."
+      geoguessr_tip: "Převažuje ve vrchovinách a podhůří (Jihočeský, Plzeňský kraj, Vysočina, východní Čechy, Olomoucko) oproti suchým nížinám."
+    examples_expected: ["Buková", "Bukovina", "Bukovany"]
+
+  - id: nat-brod
+    category: nature_landscape
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])brod"
+    color: "#0EA5E9"
+    en:
+      title: "Brod / Brůdek (River Ford)"
+      short_desc: "Historic river-crossing settlements ('brod' = ford), including several regional centers."
+      geoguessr_tip: "Compact set of major towns and villages: Havlíčkův Brod (VYS), Uherský Brod (ZLK), Český Brod (STC), Železný Brod (LBK), Vyšší Brod (JHC)."
+    cs:
+      title: "Brod / Brodský"
+      short_desc: "Historická sídla u říčních brodů, včetně několika známých okresních a regionálních měst."
+      geoguessr_tip: "Snadno zapamatovatelná síť měst: Havlíčkův Brod (VYS), Uherský Brod (ZLK), Český Brod (STC), Železný Brod (LBK), Vyšší Brod (JHC)."
+    examples_expected: ["Havlíčkův Brod", "Uherský Brod", "Český Brod"]
+
+  - id: nat-slatina
+    category: nature_landscape
+    type: single
+    scope: all
+    regex: "(?:^|[\\s-])slatin"
+    color: "#A78BFA"
+    en:
+      title: "Slatina / Slatiny (Fen / Marsh)"
+      short_desc: "Settlements near wet meadows, fens, or peatlands ('slatina')."
+      geoguessr_tip: "Clusters prominently in East Bohemia (Hradec Králové, Pardubice), Plzeň, South Bohemia, and Moravia."
+    cs:
+      title: "Slatina / Slatiny"
+      short_desc: "Sídla u mokřadů, rašelinišť a slatin."
+      geoguessr_tip: "Výrazné shluky ve východních Čechách (Královéhradecký, Pardubický kraj), na Plzeňsku, v jižních Čechách a na Moravě."
+    examples_expected: ["Slatina", "Slatina nad Zdobnicí", "Slatiny"]

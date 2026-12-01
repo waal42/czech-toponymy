@@ -1,0 +1,93 @@
+<div align="center">
+
+# Česká toponymie pro GeoGuessr
+
+[🇬🇧 English](README.md) &nbsp;|&nbsp; **🇨🇿 Čeština**
+
+*Automatizovaná analýza českých místních jmen, tmavé kartografické mapy a interaktivní regex prohlížeč postavený čistě na oficiálních otevřených datech ČÚZK RÚIAN.*
+
+</div>
+
+---
+
+Projekt inspirovaný repozitářem [MX-Futhark/geoguessr-docs](https://github.com/MX-Futhark/geoguessr-docs/tree/master/general-french-toponymy) mapuje **{{ pattern_count }} vybraných toponymických vzorů** napříč **{{ dataset.total_places | fmt_int_cs }} oficiálními sídly ČR** (**{{ dataset.municipalities_count | fmt_int_cs }}** samostatných obcí + **{{ dataset.parts_count | fmt_int_cs }}** unikátních částí obcí) z datové sady **ČÚZK RÚIAN** (`ST_UKSG`, stav `{{ dataset.dataset_month }}`, licence CC-BY 4.0).
+
+> **Proč řadíme kraje podle podílu (`%` v kraji)?**
+> Středočeský kraj má násobně více obcí než např. Karlovarský. Řazení krajů podle **procentuálního podílu sídel v daném kraji** eliminuje zkreslení hustotou osídlení a dává přesnější regionguessing signál pro GeoGuessr.
+
+### Interaktivní webová mapa (GitHub Pages)
+Ve složce [`web/`](web/) najdete čistě klientskou interaktivní aplikaci (Vite + TypeScript + D3-geo/Canvas):
+- Okamžité přepínání jazyka **EN / CZ** a režimu **Dark / Light**
+- **Live Regex Sandbox** (včetně volby ignorovat diakritiku) nad všemi {{ dataset.total_places | fmt_int_cs }} sídly v reálném čase
+- Filtr **Všechna sídla** / **Pouze obce** / **Pouze části obcí** a sdílitelné URL odkazy
+
+---
+
+## Obsah
+{% for cat in categories %}
+- [{{ cat.cs.title }}](#{{ cat.id | replace('_', '-') }}) ({{ cat.patterns | length }})
+{% endfor %}
+- [Lokální spuštění](#lokalni-spusteni)
+- [Zdroj dat a licence](#zdroj-dat-a-licence)
+
+---
+{% for cat in categories %}
+
+<a id="{{ cat.id | replace('_', '-') }}"></a>
+## {{ cat.cs.title }}
+
+{{ cat.cs.description }}
+
+{% for pat in cat.patterns %}
+### {{ pat.cs.title }}
+
+{{ pat.cs.short_desc }}
+
+{% if pat.type == "comparative" %}
+| Řada | Regex | Počet | Podíl | Top kraj (podíl v kraji) | Ukázky sídel |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+{% for ser in pat.stat.series %}
+| **{{ ser.label_cs }}** | `{{ ser.regex }}` | {{ ser.total_matches | fmt_int_cs }} | {{ ser.share_pct | fmt_pct_cs }} | {% if ser.top_regions %}{{ ser.top_regions[0].cs_short }} ({{ ser.top_regions[0].share_pct | fmt_pct_cs }}){% else %}—{% endif %} | {{ ser.sample_places[:4] | join(", ") }} |
+{% endfor %}
+{% else %}
+- **Regex:** `{{ pat.regex }}`
+- **Nalezeno:** **{{ pat.stat.total_matches | fmt_int_cs }}** sídel ({{ pat.stat.share_pct | fmt_pct_cs }} ze všech — {{ pat.stat.municipalities_count | fmt_int_cs }} obcí, {{ pat.stat.parts_count | fmt_int_cs }} částí obcí)
+- **Top kraje (podíl v kraji):** {% for reg in pat.stat.top_regions[:3] if reg.count > 0 %}{{ reg.cs_short }} ({{ reg.share_pct | fmt_pct_cs }}, {{ reg.count }}){% if not loop.last %} · {% endif %}{% endfor %}{{ "\n" }}
+- **Příklady:** {{ pat.stat.sample_places[:6] | join(", ") }}
+{% endif %}
+
+> **GeoGuessr tip:** {{ pat.cs.geoguessr_tip }}
+
+![{{ pat.cs.title }}](assets/maps/{{ pat.id }}.png)
+
+{% endfor %}
+{% endfor %}
+
+---
+
+<a id="lokalni-spusteni"></a>
+## Lokální spuštění
+
+Veškerá zdrojová data se stahují automaticky přímo z oficiálních serverů ČÚZK RÚIAN.
+
+```bash
+# 1. Instalace Python závislostí (vyžaduje uv)
+uv sync
+
+# 2. Spuštění kompletního pipeline (fetch -> parse -> match -> render -> docs -> export-web)
+uv run cz-toponymy all
+
+# 3. Lokální spuštění interaktivní webové aplikace
+npm --prefix web install
+npm --prefix web run dev
+```
+
+Ve Windows PowerShellu (pokud je zakázáno spouštění `npm.ps1`) použijte `npm.cmd --prefix web ...`.
+
+---
+
+<a id="zdroj-dat-a-licence"></a>
+## Zdroj dat a licence
+
+- **Kód:** Licence [MIT](LICENSE).
+- **Geografická data:** Zpracováno z oficiálních otevřených dat **Českého úřadu zeměměřického a katastrálního (ČÚZK)** — **RÚIAN** (*Registr územní identifikace, adres a nemovitostí*, `ST_UKSG`, stav `{{ dataset.dataset_month }}`), souřadnice převedeny ze S-JTSK (`EPSG:5514`) do WGS84 (`EPSG:4326`), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
