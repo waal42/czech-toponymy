@@ -41,6 +41,29 @@ def test_scope_filtering() -> None:
     assert len(filter_scope(df, "parts")) == 1
 
 
+def test_match_regex_with_exclude_regex() -> None:
+    df = pd.DataFrame(
+        [
+            {"name": "Pardubice"},
+            {"name": "Otrokovice"},
+            {"name": "Teplice"},
+        ]
+    )
+    matched = match_regex(df, r"ice(?:$|[\s-])", exclude_pattern=r"ovice(?:$|[\s-])")
+    assert set(matched["name"]) == {"Pardubice", "Teplice"}
+
+
+def test_normalize_sjtsk_pair() -> None:
+    from cz_toponymy.parse_ruian import normalize_sjtsk_pair
+
+    # Standard negative (Easting, Northing)
+    assert normalize_sjtsk_pair(-743100.0, -1043300.0) == (-743100.0, -1043300.0)
+    # Positive inputs negated
+    assert normalize_sjtsk_pair(743100.0, 1043300.0) == (-743100.0, -1043300.0)
+    # Swapped (Northing, Easting) normalized to (Easting, Northing)
+    assert normalize_sjtsk_pair(-1043300.0, -743100.0) == (-743100.0, -1043300.0)
+
+
 @pytest.mark.skipif(
     not (DATA_PROCESSED_DIR / "places.parquet").exists(),
     reason="Processed RÚIAN parquet not present (run `cz-toponymy parse` first).",

@@ -36,19 +36,42 @@ async function bootstrap(): Promise<void> {
   if (!root) return;
 
   const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
   const initialLang: Lang =
-    params.get("lang") === "cs" || localStorage.getItem("cz-top-lang") === "cs" ? "cs" : "en";
+    urlLang === "en" || urlLang === "cs"
+      ? urlLang
+      : localStorage.getItem("cz-top-lang") === "cs"
+        ? "cs"
+        : "en";
   const initialTheme: "dark" | "light" =
     localStorage.getItem("cz-top-theme") === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = initialTheme;
+  document.documentElement.lang = initialLang;
 
   root.innerHTML = `<div class="loading-state">${t(initialLang, "loading")}</div>`;
 
-  const [placesData, regionsGeo, patternsData] = await Promise.all([
-    fetch("./data/places.min.json").then((r) => r.json() as Promise<PlacesDataset>),
-    fetch("./data/regions.geojson").then((r) => r.json() as Promise<RegionsGeoJSON>),
-    fetch("./data/patterns.json").then((r) => r.json() as Promise<PatternsPayload>),
-  ]);
+  const fetchJson = async <T>(url: string): Promise<T> => {
+    const resp = await fetch(url);
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status} loading ${url}`);
+    }
+    return resp.json() as Promise<T>;
+  };
+
+  let placesData: PlacesDataset;
+  let regionsGeo: RegionsGeoJSON;
+  let patternsData: PatternsPayload;
+  try {
+    [placesData, regionsGeo, patternsData] = await Promise.all([
+      fetchJson<PlacesDataset>("./data/places.min.json"),
+      fetchJson<RegionsGeoJSON>("./data/regions.geojson"),
+      fetchJson<PatternsPayload>("./data/patterns.json"),
+    ]);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    root.innerHTML = `<div class="loading-state">Failed to load dataset: ${escapeHtml(msg)}</div>`;
+    return;
+  }
 
   const normalizedNames = buildNormalizedNames(placesData.places);
   const patternMap = new Map<string, PatternEntry>(
@@ -395,8 +418,11 @@ async function bootstrap(): Promise<void> {
   }
 
   function renderStats(evalResult: EvalResult): void {
-    const share =
-      evalResult.scopedCount > 0 ? (evalResult.matches.length / evalResult.scopedCount) * 100 : 0;
+    const denominator =
+      state.selectedRegionIdx !== null
+        ? (evalResult.regionStats[state.selectedRegionIdx]?.regionTotal ?? evalResult.scopedCount)
+        : evalResult.scopedCount;
+    const share = denominator > 0 ? (evalResult.matches.length / denominator) * 100 : 0;
 
     const sortedRegions = [...evalResult.regionStats].sort((a, b) =>
       state.regionSort === "share"
@@ -534,6 +560,7 @@ async function bootstrap(): Promise<void> {
   }
 
   function renderAll(): void {
+    document.documentElement.lang = state.lang;
     document.title = t(state.lang, "pageTitle");
     const evalResult = evaluate();
     syncUrl();

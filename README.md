@@ -296,7 +296,7 @@ Czechized form of German '-stein' (stone/rock castle), e.g., Karlštejn, Pernšt
 
 ### Suffix -vald / -wald
 
-Czechized form of German '-wald' (forest), e.g., Harrachov/Šenvald/Grunwald/Petřvald.
+Czechized form of German '-wald' (forest), e.g., Petřvald, Tanvald, Rychvald.
 
 - **Regex:** `(?:vald|wald)(?:$|[\s-])`
 - **Matches:** **9** (0.1% of all settlements — 6 municipalities, 3 parts)

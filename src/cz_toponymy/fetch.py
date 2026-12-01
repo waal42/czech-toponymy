@@ -14,7 +14,7 @@ from cz_toponymy.paths import DATA_RAW_DIR
 VFR_ARCHIVE_INDEX_URL = "https://services.cuzk.gov.cz/vfr/"
 VDP_SOUCASNA_URL = "https://vdp.cuzk.gov.cz/vymenny_format/soucasna/"
 
-USER_AGENT = "czech-toponymy-geoguessr/0.1 (+https://github.com/czech-toponymy)"
+USER_AGENT = "czech-toponymy-geoguessr/0.1 (+https://github.com/waal42/czech-toponymy)"
 
 
 def _discover_from_vfr_archive(client: httpx.Client) -> tuple[str, str] | None:

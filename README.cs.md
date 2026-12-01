@@ -265,7 +265,7 @@ Počeštěné německé hradní, horské a lesní přípony i typické lánové 
 
 ### Přípona -šperk / -berk / -perk
 
-Počeštěné podoby německého '-berg' (hora/hrad), např. Šumperk, Vimperk, Rýžoviště/Rožmberk.
+Počeštěné podoby německého '-berg' (hora/hrad), např. Šumperk, Vimperk, Rožmberk.
 
 - **Regex:** `(?:šperk|berk|perk)(?:$|[\s-])`
 - **Nalezeno:** **23** sídel (0,1 % ze všech — 14 obcí, 9 částí obcí)
@@ -293,7 +293,7 @@ Počeštěná podoba německého '-stein' (skalní hrad), např. Karlštejn, Per
 
 ### Přípona -vald / -wald
 
-Počeštěná podoba německého '-wald' (les), např. Petřvald, Šenvald, Mírová/Zelený.
+Počeštěná podoba německého '-wald' (les), např. Petřvald, Tanvald, Rychvald.
 
 - **Regex:** `(?:vald|wald)(?:$|[\s-])`
 - **Nalezeno:** **9** sídel (0,1 % ze všech — 6 obcí, 3 částí obcí)

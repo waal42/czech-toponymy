@@ -308,7 +308,7 @@ patterns:
       geoguessr_tip: "Strong borderland & upland signal — especially Šumava (South Bohemia/Plzeň), North Bohemia (Ústí/Liberec), and Jeseníky/Šumperk (Olomouc)."
     cs:
       title: "Přípona -šperk / -berk / -perk"
-      short_desc: "Počeštěné podoby německého '-berg' (hora/hrad), např. Šumperk, Vimperk, Rýžoviště/Rožmberk."
+      short_desc: "Počeštěné podoby německého '-berg' (hora/hrad), např. Šumperk, Vimperk, Rožmberk."
       geoguessr_tip: "Výrazný pohraniční a podhorský signál — Šumava (Jihočeský/Plzeňský kraj), severní Čechy (Ústecký/Liberecký) a Šumpersko (Olomoucký)."
     examples_expected: ["Šumperk", "Vimperk", "Rožmberk nad Vltavou"]
 
@@ -336,11 +336,11 @@ patterns:
     color: "#34D399"
     en:
       title: "Suffix -vald / -wald"
-      short_desc: "Czechized form of German '-wald' (forest), e.g., Harrachov/Šenvald/Grunwald/Petřvald."
+      short_desc: "Czechized form of German '-wald' (forest), e.g., Petřvald, Tanvald, Rychvald."
       geoguessr_tip: "Almost exclusively northern and eastern borderlands: Liberec, Ústí, Královéhradecký, Olomouc, and Moravian-Silesian."
     cs:
       title: "Přípona -vald / -wald"
-      short_desc: "Počeštěná podoba německého '-wald' (les), např. Petřvald, Šenvald, Mírová/Zelený."
+      short_desc: "Počeštěná podoba německého '-wald' (les), např. Petřvald, Tanvald, Rychvald."
       geoguessr_tip: "Téměř výhradně severní a severovýchodní pohraničí: Liberecký, Ústecký, Královéhradecký, Olomoucký a Moravskoslezský kraj."
     examples_expected: ["Petřvald"]
 

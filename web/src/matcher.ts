@@ -42,6 +42,7 @@ export function evaluateCustomRegex(
     ignoreDiacritics: boolean;
     selectedRegionIdx: number | null;
     color?: string;
+    excludeRegex?: string | null;
   },
 ): EvalResult {
   const accent = options.color ?? "#38BDF8";
@@ -59,9 +60,17 @@ export function evaluateCustomRegex(
   }
 
   let re: RegExp;
+  let exclRe: RegExp | null = null;
   try {
+    const flags = options.caseInsensitive ? "i" : "";
     const source = options.ignoreDiacritics ? stripDiacritics(pattern) : pattern;
-    re = new RegExp(source, options.caseInsensitive ? "i" : "");
+    re = new RegExp(source, flags);
+    if (options.excludeRegex) {
+      const exclSrc = options.ignoreDiacritics
+        ? stripDiacritics(options.excludeRegex)
+        : options.excludeRegex;
+      exclRe = new RegExp(exclSrc, flags);
+    }
   } catch (err) {
     const rawMsg = err instanceof Error ? err.message : String(err);
     const cleanMsg = rawMsg.replace(/^Invalid regular expression:\s*/i, "");
@@ -85,6 +94,7 @@ export function evaluateCustomRegex(
     if (!matchesScope(place, options.scope)) continue;
     const text = options.ignoreDiacritics ? normalizedNames[i] : place[0];
     if (!re.test(text)) continue;
+    if (exclRe && exclRe.test(text)) continue;
 
     hitsByRegion[place[3]]++;
     if (options.selectedRegionIdx !== null && place[3] !== options.selectedRegionIdx) {
@@ -122,6 +132,7 @@ export function evaluatePresetPattern(
       ignoreDiacritics: options.ignoreDiacritics,
       selectedRegionIdx: options.selectedRegionIdx,
       color: preset.color ?? "#38BDF8",
+      excludeRegex: preset.exclude_regex,
     });
   }
 

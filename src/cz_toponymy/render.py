@@ -8,9 +8,13 @@ from typing import Any
 
 import matplotlib
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from matplotlib.collections import PatchCollection
-from matplotlib.patches import Polygon as MplPolygon
+from matplotlib.patches import PathPatch
+from matplotlib.path import Path as MplPath
+from shapely.geometry import Polygon as ShapelyPolygon
+from shapely.geometry.polygon import orient
 
 from cz_toponymy.matcher import (
     compute_all_stats,
@@ -43,24 +47,41 @@ def _fmt_pct_cs(val: float) -> str:
     return f"{val:.1f} %".replace(".", ",")
 
 
-def _geojson_to_patches(geojson_path: Path) -> list[MplPolygon]:
+def _ring_path(coords: list[tuple[float, float]]) -> MplPath:
+    pts = np.asarray(coords, dtype=float)
+    codes = np.full(len(pts), MplPath.LINETO, dtype=MplPath.code_type)
+    codes[0] = MplPath.MOVETO
+    codes[-1] = MplPath.CLOSEPOLY
+    return MplPath(pts, codes)
+
+
+def _polygon_to_patch(rings: list[list[list[float]]]) -> PathPatch:
+    """Build a PathPatch preserving interior holes (e.g. Prague inside Central Bohemia)."""
+    poly = orient(ShapelyPolygon(rings[0], rings[1:]), sign=1.0)
+    paths = [_ring_path(list(poly.exterior.coords))]
+    for interior in poly.interiors:
+        paths.append(_ring_path(list(interior.coords)))
+    return PathPatch(MplPath.make_compound_path(*paths))
+
+
+def _geojson_to_patches(geojson_path: Path) -> list[PathPatch]:
     data = json.loads(geojson_path.read_text(encoding="utf-8"))
-    patches: list[MplPolygon] = []
+    patches: list[PathPatch] = []
     for feat in data["features"]:
         geom = feat["geometry"]
         gtype = geom["type"]
         if gtype == "Polygon":
-            patches.append(MplPolygon(geom["coordinates"][0], closed=True))
+            patches.append(_polygon_to_patch(geom["coordinates"]))
         elif gtype == "MultiPolygon":
             for poly in geom["coordinates"]:
-                patches.append(MplPolygon(poly[0], closed=True))
+                patches.append(_polygon_to_patch(poly))
     return patches
 
 
 def _draw_base_map(
     ax: plt.Axes,
-    region_patches: list[MplPolygon],
-    state_patches: list[MplPolygon],
+    region_patches: list[PathPatch],
+    state_patches: list[PathPatch],
     scoped_df: pd.DataFrame,
 ) -> None:
     ax.set_facecolor(BG_COLOR)
@@ -248,8 +269,8 @@ def render_pattern_map(
     pat: dict[str, Any],
     stat: dict[str, Any],
     df: pd.DataFrame,
-    region_patches: list[MplPolygon],
-    state_patches: list[MplPolygon],
+    region_patches: list[PathPatch],
+    state_patches: list[PathPatch],
     dataset_month: str,
     out_path: Path,
 ) -> None:
