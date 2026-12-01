@@ -1,0 +1,35 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Agent & session artifacts
+HANDOFF.md
+.agents/HANDOFF.md
+
+# Raw & intermediate generated data (reproducible via `uv run cz-toponymy all`)
+data/raw/
+data/processed/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node / Web
+web/node_modules/
+web/dist/
+web/.vite/
+.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
