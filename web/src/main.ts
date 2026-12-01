@@ -177,6 +177,12 @@ async function bootstrap(): Promise<void> {
         <button type="button" class="btn" id="share-btn">
           ${state.copiedToast ? t(state.lang, "copied") : t(state.lang, "shareBtn")}
         </button>
+        <a
+          class="btn"
+          href="https://github.com/waal42/czech-toponymy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub</a>
       </div>
     `;
 

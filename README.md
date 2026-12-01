@@ -2,7 +2,7 @@
 
 # Czech Toponymy for GeoGuessr
 
-**🇬🇧 English** &nbsp;|&nbsp; [🇨🇿 Čeština](README.cs.md)
+**🇬🇧 English** &nbsp;|&nbsp; [🇨🇿 Čeština](README.cs.md) &nbsp;|&nbsp; [🗺️ Interactive Map](https://waal42.github.io/czech-toponymy/)
 
 *Automated Czech placename analysis, Dark Slate regionguessing maps, and an interactive regex explorer — built strictly from official ČÚZK RÚIAN open data.*
 
@@ -19,6 +19,8 @@ Inspired by [MX-Futhark/geoguessr-docs](https://github.com/MX-Futhark/geoguessr-
 > On Czech road signs you always read Czech settlement and region names — keeping the in-map labels in Czech makes the visual reference directly match what you see in-game.
 
 ### Interactive Explorer (GitHub Pages)
+👉 **[Open Interactive Czech Toponymy Explorer](https://waal42.github.io/czech-toponymy/)**
+
 The [`web/`](web/) folder contains a zero-backend interactive web app (Vite + TypeScript + D3-geo/Canvas) with:
 - Instant **EN / CZ** language toggle and **Dark / Light** theme
 - **Live Regex Sandbox** (with optional Czech diacritics-insensitive mode) over all 15,282 settlements
