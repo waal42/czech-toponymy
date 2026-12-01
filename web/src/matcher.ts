@@ -63,13 +63,15 @@ export function evaluateCustomRegex(
     const source = options.ignoreDiacritics ? stripDiacritics(pattern) : pattern;
     re = new RegExp(source, options.caseInsensitive ? "i" : "");
   } catch (err) {
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    const cleanMsg = rawMsg.replace(/^Invalid regular expression:\s*/i, "");
     return {
       matches: [],
       scopedCount,
       municipalitiesCount: 0,
       partsCount: 0,
       regionStats: buildRegionStats(regions, regionTotals, new Array(regions.length).fill(0)),
-      error: err instanceof Error ? err.message : String(err),
+      error: cleanMsg,
     };
   }
 
@@ -165,13 +167,12 @@ export function evaluatePresetPattern(
       if (!matchedAny) {
         hitsByRegion[place[3]]++;
         matchedAny = true;
+        if (options.selectedRegionIdx === null || place[3] === options.selectedRegionIdx) {
+          matches.push({ index: i, place, color: s.color, seriesId: s.id });
+          if (place[4] === 1) muniCount++;
+          else partCount++;
+        }
       }
-      if (options.selectedRegionIdx === null || place[3] === options.selectedRegionIdx) {
-        matches.push({ index: i, place, color: s.color, seriesId: s.id });
-        if (place[4] === 1) muniCount++;
-        else partCount++;
-      }
-      break;
     }
   }
 

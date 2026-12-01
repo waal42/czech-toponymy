@@ -227,7 +227,7 @@ async function bootstrap(): Promise<void> {
             const dotColor = p.color ?? p.series?.[0]?.color ?? "#38BDF8";
             const activeCls = state.selectedPatternId === p.id ? "active" : "";
             return `
-              <button type="button" class="pattern-btn ${activeCls}" data-pattern="${p.id}">
+              <button type="button" class="pattern-btn ${activeCls}" data-pattern="${p.id}" title="${escapeHtml(p[state.lang].title)}">
                 <span class="pattern-dot" style="background:${dotColor}"></span>
                 <span class="pattern-name">${escapeHtml(p[state.lang].title)}</span>
                 <span class="pattern-count">${formatInt(p.count, state.lang)}</span>
@@ -528,6 +528,7 @@ async function bootstrap(): Promise<void> {
   }
 
   function renderAll(): void {
+    document.title = t(state.lang, "pageTitle");
     const evalResult = evaluate();
     syncUrl();
     renderTopbar();

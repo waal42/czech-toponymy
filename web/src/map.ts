@@ -118,8 +118,8 @@ export class CzechVectorMap {
 
   public resize(): void {
     const rect = this.container.getBoundingClientRect();
-    const w = Math.max(300, Math.floor(rect.width));
-    const h = Math.max(260, Math.floor(rect.height));
+    const w = Math.max(280, Math.floor(rect.width));
+    const h = Math.max(180, Math.floor(rect.height));
     if (w === this.width && h === this.height && this.projectedXY[0] !== 0) {
       return;
     }
